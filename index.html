@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyPulse: Reflex Arena — Esports Booth Mini-Game</title>
+  <meta name="description" content="45-second high-replayability esports booth mini-game built for Cloud9 x JetBrains: Sky's The Limit Hackathon 2026. Precision Flick, Utility Defuse, and Micro-Draft Blitz." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">⚡</div>
+        <div>
+          <h1>SkyPulse: Reflex Arena</h1>
+          <p>45-Second Esports Event Booth Mini-Game · Sky's The Limit 2026</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="muteBtn" class="btn btn-ghost">🔊 SFX: ON</button>
+        <button id="kioskBtn" class="btn btn-ghost">⛶ Booth Fullscreen</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- Left: Arena Stage -->
+    <section class="arena-shell">
+      <div class="mode-strip" role="tablist" aria-label="Game Modes">
+        <button class="mode-btn active" data-mode="flick">
+          <strong>🎯 Precision Flick</strong>
+          <span>Core targets + red decoys</span>
+        </button>
+        <button class="mode-btn" data-mode="defuse">
+          <strong>🛡️ Utility Defuse</strong>
+          <span>Intercept moving tactical arcs</span>
+        </button>
+        <button class="mode-btn" data-mode="blitz">
+          <strong>⚡ Micro-Draft Blitz</strong>
+          <span>Clear 1→2→3→4 chains fast</span>
+        </button>
+      </div>
+
+      <!-- Live HUD -->
+      <div class="hud-bar">
+        <div class="hud-stat">
+          <span>SCORE</span>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="hud-stat">
+          <span>COMBO</span>
+          <strong id="hudCombo">0x</strong>
+        </div>
+        <div class="hud-stat">
+          <span>ACCURACY</span>
+          <strong id="hudAcc">100%</strong>
+        </div>
+        <div class="hud-stat">
+          <span>AVG REACT</span>
+          <strong id="hudReact">-- ms</strong>
+        </div>
+        <div class="hud-stat timer-box">
+          <span>TIME LEFT</span>
+          <strong id="hudTimer">45.0s</strong>
+        </div>
+      </div>
+
+      <!-- 60fps Canvas Stage -->
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="arenaCanvas" width="900" height="520"></canvas>
+
+        <!-- Start Overlay -->
+        <div id="startOverlay" class="overlay">
+          <span class="over-pill">☁️ EVENT BOOTH EDITION · 45s ROUNDS</span>
+          <h2 id="overlayModeTitle">Precision Flick</h2>
+          <p id="overlayModeDesc">Hit blue &amp; gold pulse cores before they decay. Avoid red decoys! Last 10 seconds = 2x OVERDRIVE.</p>
+          <div class="legend-row">
+            <span class="lg blue">● Core (+100)</span>
+            <span class="lg gold">★ Overclock (+250)</span>
+            <span class="lg red">✕ Decoy (-150)</span>
+          </div>
+          <button id="startBtn" class="btn btn-primary btn-xl">▶ START 45s ROUND</button>
+        </div>
+
+        <!-- Results Overlay -->
+        <div id="resultOverlay" class="overlay hidden">
+          <div class="rank-pill" id="resRankBadge">⚡ APEX IMMORTAL</div>
+          <h2 id="resScoreBig">0 PTS</h2>
+          <div class="res-grid">
+            <div><span>Accuracy</span><strong id="resAcc">0%</strong></div>
+            <div><span>Avg Reaction</span><strong id="resReact">0 ms</strong></div>
+            <div><span>Max Combo</span><strong id="resCombo">0x</strong></div>
+            <div><span>Targets Hit</span><strong id="resHits">0</strong></div>
+          </div>
+          <form id="saveScoreForm" class="tag-form">
+            <input id="playerTag" type="text" placeholder="Enter Gamer Tag (e.g. CLOUD_ACE)" maxlength="12" required />
+            <button type="submit" class="btn btn-accent">🏆 Post to Booth Board</button>
+          </form>
+          <button id="playAgainBtn" class="btn btn-primary">↻ Play Another 45s Round</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Booth Leaderboard & Controls -->
+    <aside class="side-panel">
+      <div class="panel-card">
+        <div class="card-head">
+          <h3>🏆 Live Booth Leaderboard</h3>
+          <span class="mini-badge">TOP 8</span>
+        </div>
+        <p class="muted">High scores persist locally for event booth kiosks.</p>
+        <ol id="leaderboardList" class="lb-list"></ol>
+      </div>
+
+      <div class="panel-card">
+        <h3>🎮 Booth Quick Guide</h3>
+        <ul class="guide-list">
+          <li><strong>Click or Tap</strong> targets directly inside the neon arena.</li>
+          <li>Every <strong>5x Combo</strong> boosts your multiplier up to <strong>4.0x</strong>.</li>
+          <li>Final <strong>10 seconds</strong> trigger <strong>2x OVERDRIVE</strong> mode!</li>
+          <li>Press <strong>Space</strong> to quick-start or restart between booth fans.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>SkyPulse: Reflex Arena</strong> · 100% Original Assets &amp; Web Audio Synth</span>
+      <span>Built for Cloud9 × JetBrains: Sky's The Limit Hackathon 2026</span>
+    </div>
+  </footer>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
