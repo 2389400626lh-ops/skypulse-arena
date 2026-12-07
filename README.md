@@ -7,6 +7,8 @@
 > **A 45-second, high-replayability esports event booth mini-game designed for live tournament activations, fan kiosks, and touch/mouse play.**  
 > Built for **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** (Category 3: Event Mini-Game) using 100% original code, neon cyber-esports visuals, and offline Web Audio API synthesis.
 
+![SkyPulse Reflex Arena Preview](./preview.png)
+
 ---
 
 ## 🎮 Play Instantly
